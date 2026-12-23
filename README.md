@@ -124,6 +124,14 @@ The reset link works out of the box when opened in the same browser or phone tha
 - **Profile:** Settings > Profile. Change your name, username, about line and photo. Your person sees it update live.
 - **Privacy:** Settings > Privacy. Turn off last seen or read receipts.
 - **Disappearing messages:** chat (i) button > Disappearing messages > 24 hours or 7 days. Applies to new messages for both of you.
+
+---
+
+## Phase 7 update (shared polar bear pet)
+
+1. In Supabase SQL Editor, run `supabase/migrations/0007_polar_bear_pet.sql` once.
+2. Deploy the updated app to Vercel.
+3. Open **Pet** from either phone. Daily visits are recorded for each person; feeding, play and renaming sync to both phones.
 - **Tests:** `npm test`.
 
 Read `SECURITY.md` for what is protected and what is not.
