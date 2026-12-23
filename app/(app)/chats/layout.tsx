@@ -1,22 +1,16 @@
 import { redirect } from "next/navigation";
 import ChatsShell from "@/components/ChatsShell";
+import { getConversationInfo, getProfiles } from "@/lib/app-data";
 import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import type { Message, Profile } from "@/lib/types";
+import type { Message } from "@/lib/types";
 
 export default async function ChatsLayout({ children }: { children: React.ReactNode }) {
   const userId = await getUserId();
   if (!userId) redirect("/login");
+  const [mine, profiles] = await Promise.all([getConversationInfo(userId), getProfiles()]);
   const supabase = await createClient();
-
-  // Round trip 1: my chat and both profiles (there are only ever two people).
-  const [mineRes, profilesRes] = await Promise.all([
-    supabase.from("conversation_members").select("conversation_id, last_read_at").eq("user_id", userId).limit(1).maybeSingle(),
-    supabase.from("profiles").select("id, username, display_name, avatar_url, about, last_seen_at, show_last_seen, read_receipts"),
-  ]);
-
-  const mine = mineRes.data;
-  const partner = ((profilesRes.data ?? []) as Profile[]).find((p) => p.id !== userId) ?? null;
+  const partner = profiles.find((p) => p.id !== userId) ?? null;
 
   let lastMessage: Message | null = null;
   let unread = 0;

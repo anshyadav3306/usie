@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import ChatView from "@/components/ChatView";
+import { getProfiles } from "@/lib/app-data";
 import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import type { Message, PinRow, Profile, Reaction } from "@/lib/types";
+import type { Message, PinRow, Reaction } from "@/lib/types";
 
 const PAGE = 50;
 
@@ -22,7 +23,7 @@ export default async function ConversationPage({
   // One round trip for everything. If this is not your chat, the database rules return nothing.
   const [members, profiles, conv, msgs, reacts, pinRows] = await Promise.all([
     supabase.from("conversation_members").select("user_id, last_read_at, muted").eq("conversation_id", id),
-    supabase.from("profiles").select("id, username, display_name, avatar_url, about, last_seen_at, show_last_seen, read_receipts"),
+    getProfiles(),
     supabase.from("conversations").select("wallpaper, disappear_after").eq("id", id).maybeSingle(),
     supabase.from("messages").select("*").eq("conversation_id", id).order("created_at", { ascending: false }).limit(PAGE),
     supabase.from("message_reactions").select("message_id, user_id, emoji").eq("conversation_id", id).limit(2000),
@@ -33,7 +34,7 @@ export default async function ConversationPage({
   if (!mine) notFound();
 
   const partnerMember = members.data?.find((m) => m.user_id !== userId) ?? null;
-  const all = (profiles.data ?? []) as Profile[];
+  const all = profiles;
   const partner = all.find((p) => p.id !== userId) ?? null;
   const me = all.find((p) => p.id === userId);
   const initial = ((msgs.data ?? []) as Message[]).reverse();

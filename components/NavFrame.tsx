@@ -30,6 +30,7 @@ export default function NavFrame({ children, conversationId }: { children: React
               <Link
                 key={href}
                 href={href}
+                prefetch={true}
                 aria-label={label}
                 aria-current={active ? "page" : undefined}
                 className={`grid h-12 w-12 place-items-center rounded-2xl transition ${
@@ -55,6 +56,7 @@ export default function NavFrame({ children, conversationId }: { children: React
                 <Link
                   key={href}
                   href={href}
+                prefetch={true}
                   aria-current={active ? "page" : undefined}
                   className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-xs font-semibold ${
                     active ? "text-brand-600 dark:text-brand-200" : "text-ink-muted"

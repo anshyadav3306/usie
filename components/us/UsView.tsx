@@ -89,7 +89,6 @@ export default function UsView({
       channel = channel.on("postgres_changes", { event: "*", schema: "public", table }, refetch);
     }
     channel.subscribe();
-
     const onWake = () => document.visibilityState === "visible" && fetchAll();
     document.addEventListener("visibilitychange", onWake);
     return () => {

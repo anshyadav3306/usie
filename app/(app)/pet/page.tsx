@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import PetView from "@/components/PetView";
+import { getConversationInfo, getProfiles } from "@/lib/app-data";
 import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -7,12 +8,9 @@ export default async function PetPage() {
   const userId = await getUserId();
   if (!userId) redirect("/login");
   const supabase = await createClient();
-  const [membership, profiles] = await Promise.all([
-    supabase.from("conversation_members").select("conversation_id").eq("user_id", userId).limit(1).maybeSingle(),
-    supabase.from("profiles").select("id, display_name"),
-  ]);
+  const [membership, profiles] = await Promise.all([getConversationInfo(userId), getProfiles()]);
 
-  if (!membership.data) {
+  if (!membership) {
     return (
       <div className="safe-top grid h-full place-items-center px-6 text-center">
         <div><p className="text-5xl">🐻‍❄️</p><h1 className="mt-3 text-xl font-extrabold text-ink dark:text-white">Your bear is waiting</h1><p className="mt-1 max-w-sm text-sm text-ink-muted">When your person joins your space, you’ll both meet your polar bear here.</p></div>
@@ -20,7 +18,7 @@ export default async function PetPage() {
     );
   }
 
-  const conversationId = membership.data.conversation_id;
+  const conversationId = membership.conversation_id;
   const [pet, streaks] = await Promise.all([
     supabase.from("shared_pets").select("pet_name, hunger, joy, energy").eq("conversation_id", conversationId).maybeSingle(),
     supabase.from("pet_streaks").select("user_id, current_streak, best_streak, last_visit_on").eq("conversation_id", conversationId),
@@ -32,8 +30,8 @@ export default async function PetPage() {
       </div>
     );
   }
-  const me = profiles.data?.find((profile) => profile.id === userId)?.display_name ?? "You";
-  const partner = profiles.data?.find((profile) => profile.id !== userId)?.display_name ?? "Your person";
+  const me = profiles.find((profile) => profile.id === userId)?.display_name ?? "You";
+  const partner = profiles.find((profile) => profile.id !== userId)?.display_name ?? "Your person";
 
   return (
     <PetView
