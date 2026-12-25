@@ -99,7 +99,7 @@ export default function Composer({ onSend, onSendImage, onSendVoice, onTyping, o
   const showMic = canVoice && !text.trim() && !editing;
 
   return (
-    <div className="safe-bottom relative border-t border-brand-100 bg-white/70 px-3 pt-3 backdrop-blur dark:border-white/10 dark:bg-[#1b1630]/80">
+    <div className="safe-bottom relative border-t border-brand-100 bg-white px-3 pt-3 dark:border-white/10 dark:bg-[#191816]">
       {emojiOpen && <EmojiPicker onPick={insertEmoji} onClose={() => setEmojiOpen(false)} />}
 
       {notice && (
@@ -112,13 +112,13 @@ export default function Composer({ onSend, onSendImage, onSendVoice, onTyping, o
         <div className="mb-2 flex items-center gap-2 rounded-2xl border-l-4 border-brand-500 bg-brand-50 px-3 py-2 dark:bg-white/10">
           {editing && <Pencil size={16} className="shrink-0 text-brand-600" />}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-brand-700 dark:text-brand-200">{editing ? "Editing message" : `Replying to ${reply?.name}`}</p>
+            <p className="text-xs font-semibold text-brand-700 dark:text-brand-200">{editing ? "Editing message" : `Replying to ${reply?.name}`}</p>
             {reply && !editing && <p className="truncate text-xs text-ink-soft dark:text-white/70">{reply.text}</p>}
           </div>
           <button
             onClick={editing ? cancelEdit : onCancelReply}
             aria-label={editing ? "Cancel edit" : "Cancel reply"}
-            className="grid h-8 w-8 place-items-center rounded-full text-ink-muted hover:bg-white/70 dark:hover:bg-white/10"
+            className="grid h-8 w-8 place-items-center rounded-full text-ink-muted hover:bg-white dark:hover:bg-white/10"
           >
             <X size={18} />
           </button>

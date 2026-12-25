@@ -4,7 +4,7 @@ export default function PolarBear({ playing = false }: { playing?: boolean }) {
       viewBox="0 0 240 230"
       role="img"
       aria-label="A little polar bear sitting on an ice floe"
-      className={`h-full w-full drop-shadow-[0_18px_18px_rgba(81,71,133,0.14)] ${playing ? "pet-bear-play" : "pet-bear-float"}`}
+      className={`h-full w-full ${playing ? "pet-bear-play" : ""}`}
     >
       <ellipse cx="120" cy="204" rx="86" ry="18" fill="#a8d8f0" opacity=".52" />
       <path d="M45 190c9-22 29-31 75-31 47 0 67 9 76 31-16 12-42 17-76 17-35 0-60-5-75-17Z" fill="#d7f4ff" />
@@ -28,7 +28,6 @@ export default function PolarBear({ playing = false }: { playing?: boolean }) {
       <circle cx="120" cy="52" r="4" fill="#ffe8a8" />
       <path d="M47 153c-16-2-23 12-14 19 8 6 18-1 21-10m139-9c16-2 23 12 14 19-8 6-18-1-21-10" fill="#fff" stroke="#d9eafa" strokeWidth="3" strokeLinecap="round" />
       <path d="M62 175c-9 7-7 17 4 18 8 1 12-5 11-11m101-7c9 7 7 17-4 18-8 1-12-5-11-11" fill="#fff" stroke="#d9eafa" strokeWidth="3" strokeLinecap="round" />
-      {playing && <text x="180" y="64" fontSize="22" className="fill-brand-500">✦</text>}
     </svg>
   );
 }

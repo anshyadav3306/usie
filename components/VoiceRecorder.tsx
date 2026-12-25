@@ -110,8 +110,8 @@ export default function VoiceRecorder({ onSend, onCancel, onError }: Props) {
         <Trash2 size={20} />
       </button>
       <div className="flex min-h-[46px] flex-1 items-center gap-3 rounded-3xl border border-brand-100 bg-white px-4 shadow-card dark:border-white/10 dark:bg-white/10">
-        <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-rose-500" aria-hidden />
-        <span className="w-10 shrink-0 text-sm font-bold tabular-nums text-ink dark:text-white" aria-live="off">
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" aria-hidden />
+        <span className="w-10 shrink-0 text-sm font-semibold tabular-nums text-ink dark:text-white" aria-live="off">
           {formatDuration(elapsed)}
         </span>
         <div className="flex h-8 flex-1 items-center justify-end gap-[3px] overflow-hidden" aria-hidden>

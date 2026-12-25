@@ -101,9 +101,9 @@ export default function PushSettings() {
     }
   }
 
-  const card = "rounded-3xl border border-brand-100 bg-white/70 p-4 shadow-card dark:border-white/10 dark:bg-white/5";
-  const primary = "mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3 font-bold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60";
-  const secondary = "flex flex-1 items-center justify-center gap-2 rounded-2xl border border-brand-200 bg-white/70 py-3 font-semibold text-brand-600 hover:bg-white disabled:opacity-60 dark:bg-white/10 dark:text-brand-200";
+  const card = "rounded-3xl border border-brand-100 bg-white p-4 shadow-card dark:border-white/10 dark:bg-[#20201e]";
+  const primary = "mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3 font-semibold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60";
+  const secondary = "flex flex-1 items-center justify-center gap-2 rounded-2xl border border-brand-200 bg-white py-3 font-semibold text-brand-600 hover:bg-white disabled:opacity-60 dark:bg-white/10 dark:text-brand-200";
 
   if (state === "loading") return null;
 

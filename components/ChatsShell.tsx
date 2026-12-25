@@ -18,11 +18,11 @@ type Props = {
 };
 
 function preview(m: Message | null, meId: string) {
-  if (!m) return "Say hi 💜";
+  if (!m) return "Say hi";
   if (m.deleted_at) return "Message deleted";
   const prefix = m.sender_id === meId ? "You: " : "";
-  if (m.type === "image") return `${prefix}📷 Photo`;
-  if (m.type === "voice") return `${prefix}🎤 Voice message`;
+  if (m.type === "image") return `${prefix}Photo`;
+  if (m.type === "voice") return `${prefix}Voice message`;
   return `${prefix}${m.body ?? ""}`;
 }
 
@@ -80,10 +80,10 @@ export default function ChatsShell({ meId, conversationId, partner, lastMessage,
   return (
     <div className="flex h-full">
       <section
-        className={`${isChatOpen ? "hidden md:flex" : "flex"} h-full w-full flex-col border-r border-brand-100 bg-white/40 backdrop-blur dark:border-white/10 dark:bg-black/10 md:w-[340px] md:shrink-0`}
+        className={`${isChatOpen ? "hidden md:flex" : "flex"} h-full w-full flex-col border-r border-brand-100 bg-white dark:border-white/10 dark:bg-[#191816] md:w-[340px] md:shrink-0`}
       >
         <header className="safe-top px-5 pb-3 pt-5">
-          <h1 className="text-2xl font-extrabold text-ink dark:text-white">Chats</h1>
+          <h1 className="text-2xl font-semibold text-ink dark:text-white">Chats</h1>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
@@ -97,7 +97,7 @@ export default function ChatsShell({ meId, conversationId, partner, lastMessage,
               <Avatar name={partner.display_name} url={partner.avatar_url} size={52} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate font-bold text-ink dark:text-white">{partner.display_name}</span>
+                  <span className="truncate font-semibold text-ink dark:text-white">{partner.display_name}</span>
                   {last && (
                     <span suppressHydrationWarning className="shrink-0 text-xs text-ink-muted">
                       {listTime(last.created_at)}
@@ -107,7 +107,7 @@ export default function ChatsShell({ meId, conversationId, partner, lastMessage,
                 <div className="mt-0.5 flex items-center justify-between gap-2">
                   <span className="truncate text-sm text-ink-muted">{preview(last, meId)}</span>
                   {unread > 0 && (
-                    <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-brand-500 px-1.5 text-xs font-bold text-white">
+                    <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-brand-500 px-1.5 text-xs font-semibold text-white">
                       {unread}
                     </span>
                   )}
@@ -115,9 +115,8 @@ export default function ChatsShell({ meId, conversationId, partner, lastMessage,
               </div>
             </Link>
           ) : (
-            <div className="mx-2 mt-6 rounded-3xl border border-brand-100 bg-white/70 p-6 text-center shadow-card dark:border-white/10 dark:bg-white/5">
-              <p className="text-3xl">💌</p>
-              <p className="mt-3 font-bold text-ink dark:text-white">Waiting for your person</p>
+            <div className="mx-2 mt-6 rounded-3xl border border-brand-100 bg-white p-6 text-center shadow-card dark:border-white/10 dark:bg-[#20201e]">
+              <p className="mt-3 font-semibold text-ink dark:text-white">Waiting for your person</p>
               <p className="mt-1 text-sm text-ink-muted">
                 Your chat appears here as soon as they sign up with their invite code.
               </p>

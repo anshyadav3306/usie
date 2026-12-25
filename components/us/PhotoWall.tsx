@@ -50,11 +50,11 @@ export default function PhotoWall({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-extrabold text-ink dark:text-white">Our Moments</h2>
+        <h2 className="text-lg font-semibold text-ink dark:text-white">Our Moments</h2>
         <button
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
-          className="flex items-center gap-2 rounded-2xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-2xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60"
         >
           <ImagePlus size={17} /> {uploading ? "Uploading…" : "Add photos"}
         </button>
@@ -73,9 +73,9 @@ export default function PhotoWall({
       </div>
 
       {photos.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-white/5">
+        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-[#20201e]">
           <p className="text-4xl">📸</p>
-          <p className="mt-2 font-bold text-ink dark:text-white">Your photo wall is empty</p>
+          <p className="mt-2 font-semibold text-ink dark:text-white">Your photo wall is empty</p>
           <p className="text-sm text-ink-muted">Add the moments you want to keep. You both see them here.</p>
         </div>
       ) : (
@@ -88,7 +88,7 @@ export default function PhotoWall({
                   <img src={urls[p.media_path]} alt="Shared moment" loading="lazy" className="h-full w-full object-cover" />
                 </button>
               ) : (
-                <div className="h-full w-full animate-pulse" />
+                <div className="h-full w-full " />
               )}
             </li>
           ))}

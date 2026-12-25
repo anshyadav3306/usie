@@ -47,14 +47,14 @@ export default function CountdownsTab({
   const past = withDays.filter((x) => x.days < 0).sort((a, b) => b.days - a.days);
 
   const renderRow = ({ c, days }: { c: Countdown; days: number }) => (
-    <li key={c.id} className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white/80 px-4 py-3 shadow-card dark:border-white/10 dark:bg-white/5">
+    <li key={c.id} className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-card dark:border-white/10 dark:bg-[#20201e]">
       <div className="min-w-0 flex-1">
-        <p className={`truncate font-bold ${days < 0 ? "text-ink-muted" : "text-ink dark:text-white"}`}>{c.title}</p>
+        <p className={`truncate font-semibold ${days < 0 ? "text-ink-muted" : "text-ink dark:text-white"}`}>{c.title}</p>
         <p suppressHydrationWarning className="text-sm text-ink-muted">
           {formatYMD(c.target_date)}
         </p>
       </div>
-      <span suppressHydrationWarning className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${days < 0 ? "bg-brand-50 text-ink-muted dark:bg-white/10" : "bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-100"}`}>
+      <span suppressHydrationWarning className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${days < 0 ? "bg-brand-50 text-ink-muted dark:bg-white/10" : "bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-100"}`}>
         {relativeDays(days)}
       </span>
       <button onClick={() => remove(c)} aria-label={`Delete ${c.title}`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-brand-50 dark:hover:bg-white/10">
@@ -65,9 +65,9 @@ export default function CountdownsTab({
 
   return (
     <div>
-      <h2 className="mb-3 text-lg font-extrabold text-ink dark:text-white">Countdowns</h2>
+      <h2 className="mb-3 text-lg font-semibold text-ink dark:text-white">Countdowns</h2>
 
-      <form onSubmit={add} className="mb-4 space-y-2 rounded-3xl border border-brand-100 bg-white/70 p-4 shadow-card dark:border-white/10 dark:bg-white/5">
+      <form onSubmit={add} className="mb-4 space-y-2 rounded-3xl border border-brand-100 bg-white p-4 shadow-card dark:border-white/10 dark:bg-[#20201e]">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -85,16 +85,16 @@ export default function CountdownsTab({
             aria-label="Countdown date"
             className="min-w-0 flex-1 rounded-2xl border border-brand-100 bg-white px-4 py-3 text-[15px] text-ink focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-white/10 dark:bg-white/10 dark:text-white"
           />
-          <button type="submit" disabled={!title.trim() || !date} className="flex shrink-0 items-center gap-2 rounded-2xl bg-brand-500 px-5 font-bold text-white shadow-soft hover:bg-brand-600 disabled:opacity-40">
+          <button type="submit" disabled={!title.trim() || !date} className="flex shrink-0 items-center gap-2 rounded-2xl bg-brand-500 px-5 font-semibold text-white shadow-soft hover:bg-brand-600 disabled:opacity-40">
             <Plus size={18} /> Add
           </button>
         </div>
       </form>
 
       {countdowns.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-white/5">
+        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-[#20201e]">
           <p className="text-4xl">⏳</p>
-          <p className="mt-2 font-bold text-ink dark:text-white">Nothing to count down to yet</p>
+          <p className="mt-2 font-semibold text-ink dark:text-white">Nothing to count down to yet</p>
           <p className="text-sm text-ink-muted">Birthdays, trips, the day you meet next.</p>
         </div>
       ) : (
@@ -102,7 +102,7 @@ export default function CountdownsTab({
           <ul className="space-y-2">{upcoming.map(renderRow)}</ul>
           {past.length > 0 && (
             <>
-              <h3 className="mb-2 mt-5 text-sm font-bold text-ink-muted">Past</h3>
+              <h3 className="mb-2 mt-5 text-sm font-semibold text-ink-muted">Past</h3>
               <ul className="space-y-2">{past.map(renderRow)}</ul>
             </>
           )}

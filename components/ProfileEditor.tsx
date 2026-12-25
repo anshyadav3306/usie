@@ -79,7 +79,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
   }
 
   return (
-    <form onSubmit={save} className="rounded-3xl border border-brand-100 bg-white/70 p-4 shadow-card dark:border-white/10 dark:bg-white/5">
+    <form onSubmit={save} className="rounded-3xl border border-brand-100 bg-white p-4 shadow-card dark:border-white/10 dark:bg-[#20201e]">
       <div className="flex items-center gap-4">
         <div className="relative shrink-0">
           <Avatar name={name || "?"} url={avatar} size={72} />
@@ -88,7 +88,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
             onClick={() => fileRef.current?.click()}
             disabled={busy}
             aria-label="Change profile photo"
-            className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-500 text-white shadow-soft hover:bg-brand-600 disabled:opacity-60 dark:border-[#1b1630]"
+            className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-500 text-white shadow-soft hover:bg-brand-600 disabled:opacity-60 dark:border-[#191816]"
           >
             <Camera size={15} />
           </button>
@@ -105,7 +105,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
           />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold text-ink dark:text-white">{initial.display_name}</p>
+          <p className="truncate text-lg font-semibold text-ink dark:text-white">{initial.display_name}</p>
           {avatar ? (
             <button type="button" onClick={() => replaceAvatar(null)} disabled={busy} className="text-sm font-semibold text-rose-600 disabled:opacity-60">
               Remove photo
@@ -118,15 +118,15 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
 
       <div className="mt-4 space-y-3">
         <label className="block">
-          <span className="mb-1 block text-xs font-bold text-ink-muted">Name</span>
+          <span className="mb-1 block text-xs font-semibold text-ink-muted">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required className={field} />
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs font-bold text-ink-muted">Username</span>
+          <span className="mb-1 block text-xs font-semibold text-ink-muted">Username</span>
           <input value={username} onChange={(e) => setUsername(e.target.value)} maxLength={20} autoCapitalize="none" required className={field} />
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs font-bold text-ink-muted">About</span>
+          <span className="mb-1 block text-xs font-semibold text-ink-muted">About</span>
           <textarea value={about} onChange={(e) => setAbout(e.target.value)} maxLength={140} rows={2} placeholder="A little line about you" className={`${field} resize-none`} />
         </label>
       </div>
@@ -136,7 +136,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
           {message.text}
         </p>
       )}
-      <button type="submit" disabled={busy} className="mt-4 w-full rounded-2xl bg-brand-500 py-3 font-bold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60">
+      <button type="submit" disabled={busy} className="mt-4 w-full rounded-2xl bg-brand-500 py-3 font-semibold text-white shadow-soft hover:bg-brand-600 disabled:opacity-60">
         {busy ? "Saving…" : "Save changes"}
       </button>
     </form>

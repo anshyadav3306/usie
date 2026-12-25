@@ -81,7 +81,7 @@ export default function MessageBubble({
                 onClick={() => onJump(reply.id)}
                 className="mb-1.5 block w-full rounded-xl border-l-4 border-brand-500 bg-black/5 px-2.5 py-1.5 text-left dark:bg-white/10"
               >
-                <span className="block text-xs font-bold text-brand-700 dark:text-brand-200">{reply.name}</span>
+                <span className="block text-xs font-semibold text-brand-700 dark:text-brand-200">{reply.name}</span>
                 <span className="line-clamp-2 break-words text-xs text-ink-soft dark:text-white/70">{reply.text}</span>
               </button>
             )}
@@ -91,7 +91,7 @@ export default function MessageBubble({
                 <button
                   onClick={onOpenImage}
                   aria-label="Open photo"
-                  className="block overflow-hidden rounded-2xl bg-brand-50 dark:bg-white/5"
+                  className="block overflow-hidden rounded-2xl bg-brand-50 dark:bg-[#20201e]"
                   style={{
                     width: "min(260px, 70vw)",
                     aspectRatio: message.media_width && message.media_height ? `${message.media_width} / ${message.media_height}` : "4 / 3",
@@ -101,7 +101,7 @@ export default function MessageBubble({
                   <img src={imageUrl} alt="Shared photo" className="h-full w-full object-cover" draggable={false} />
                 </button>
               ) : (
-                <div className="h-40 w-[min(260px,70vw)] animate-pulse rounded-2xl bg-brand-100 dark:bg-white/10" />
+                <div className="h-40 w-[min(260px,70vw)] rounded-2xl bg-brand-100 dark:bg-white/10" />
               ))}
 
             {isVoice && <VoiceBubble url={imageUrl} durationMs={message.media_duration_ms ?? 0} waveform={message.media_waveform} />}
@@ -155,7 +155,7 @@ export default function MessageBubble({
           <button
             onClick={onMenu}
             aria-label="Message actions"
-            className="hidden h-8 w-8 shrink-0 place-items-center rounded-full text-ink-muted opacity-0 transition hover:bg-white/70 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10 md:grid"
+            className="hidden h-8 w-8 shrink-0 place-items-center rounded-full text-ink-muted opacity-0 transition hover:bg-white focus:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10 md:grid"
           >
             <MoreHorizontal size={18} />
           </button>

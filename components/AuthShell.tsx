@@ -14,8 +14,8 @@ export default function AuthShell({
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
           <HeartLogo />
-          <span className="mt-3 text-lg font-extrabold tracking-tight text-brand-600">usie</span>
-          <h1 className="mt-4 text-3xl font-extrabold text-ink dark:text-white">{title}</h1>
+          <span className="mt-3 text-lg font-semibold tracking-tight text-brand-600">usie</span>
+          <h1 className="mt-4 text-3xl font-semibold text-ink dark:text-white">{title}</h1>
           <p className="mt-2 max-w-[18rem] text-sm text-ink-muted">{subtitle}</p>
         </div>
         {children}

@@ -42,9 +42,9 @@ export default function MessageMenu({ mine, canCopy, canEdit, myReaction, pinned
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 px-6 backdrop-blur-sm" onClick={onClose} role="dialog" aria-label="Message actions">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 px-6" onClick={onClose} role="dialog" aria-label="Message actions">
       <div className="w-full max-w-[280px]" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-3 flex justify-between rounded-full bg-white px-3 py-2 shadow-soft dark:bg-[#241d3d]">
+        <div className="mb-3 flex justify-between rounded-full bg-white px-3 py-2 shadow-soft dark:bg-[#20201e]">
           {QUICK.map((e) => (
             <button
               key={e}
@@ -58,7 +58,7 @@ export default function MessageMenu({ mine, canCopy, canEdit, myReaction, pinned
             </button>
           ))}
         </div>
-        <div className="rounded-3xl bg-white p-1.5 shadow-soft dark:bg-[#241d3d]">
+        <div className="rounded-3xl bg-white p-1.5 shadow-soft dark:bg-[#20201e]">
           <Item icon={<Reply size={19} />} label="Reply" onClick={onReply} />
           {canCopy && <Item icon={<Copy size={19} />} label="Copy" onClick={onCopy} />}
           {mine && canEdit && <Item icon={<Pencil size={19} />} label="Edit" onClick={onEdit} />}

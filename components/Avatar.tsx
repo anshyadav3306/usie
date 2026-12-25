@@ -13,7 +13,7 @@ export default function Avatar({
   }
   return (
     <div
-      className="grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-blush-200 to-brand-300 font-bold text-white"
+      className="grid shrink-0 place-items-center rounded-full border border-brand-200 bg-brand-100 font-semibold text-brand-700"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
       aria-hidden
     >

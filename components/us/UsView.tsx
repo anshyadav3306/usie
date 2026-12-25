@@ -173,7 +173,7 @@ export default function UsView({
       <div className="mx-auto max-w-2xl px-5 pb-10 pt-5">
         <header className="flex items-center justify-center gap-2">
           <Heart size={20} className="fill-brand-400 text-brand-400" aria-hidden />
-          <h1 className="text-xl font-extrabold text-ink dark:text-white">Our Space</h1>
+          <h1 className="text-xl font-semibold text-ink dark:text-white">Our Space</h1>
         </header>
 
         {notice && (
@@ -182,7 +182,7 @@ export default function UsView({
           </p>
         )}
 
-        <section aria-label="Together" className="mt-5 overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-br from-blush-100 via-brand-50 to-brand-100 p-6 text-center shadow-card dark:border-white/10 dark:from-brand-700/30 dark:via-white/5 dark:to-brand-600/20">
+        <section aria-label="Together" className="mt-5 overflow-hidden rounded-2xl border border-brand-100 bg-white p-6 text-center dark:border-white/10 dark:bg-[#20201e]">
           {editingDate ? (
             <div className="space-y-3">
               <label className="block text-sm font-semibold text-ink-soft dark:text-white/80" htmlFor="anniversary">
@@ -197,10 +197,10 @@ export default function UsView({
                 className="w-full rounded-2xl border border-brand-200 bg-white px-4 py-3 text-ink focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-white/10 dark:bg-white/10 dark:text-white"
               />
               <div className="flex gap-2">
-                <button onClick={() => setEditingDate(false)} className="flex-1 rounded-2xl border border-brand-200 bg-white/70 py-3 font-semibold text-brand-600 dark:bg-white/10 dark:text-brand-200">
+                <button onClick={() => setEditingDate(false)} className="flex-1 rounded-2xl border border-brand-200 bg-white py-3 font-semibold text-brand-600 dark:bg-white/10 dark:text-brand-200">
                   Cancel
                 </button>
-                <button onClick={saveAnniversary} className="flex-1 rounded-2xl bg-brand-500 py-3 font-bold text-white shadow-soft hover:bg-brand-600">
+                <button onClick={saveAnniversary} className="flex-1 rounded-2xl bg-brand-500 py-3 font-semibold text-white shadow-soft hover:bg-brand-600">
                   Save
                 </button>
               </div>
@@ -208,10 +208,10 @@ export default function UsView({
           ) : anniversary ? (
             <>
               <p className="text-sm font-semibold text-ink-soft dark:text-white/80">Together for</p>
-              <p suppressHydrationWarning className="my-1 text-6xl font-extrabold text-brand-600 dark:text-brand-200">
+              <p suppressHydrationWarning className="my-1 text-6xl font-semibold text-brand-700 dark:text-white">
                 {mounted ? daysTogether(anniversary).toLocaleString() : "–"}
               </p>
-              <p className="text-sm font-semibold text-ink-soft dark:text-white/80">days 💜</p>
+              <p className="text-sm font-medium text-ink-soft dark:text-white/80">days</p>
               <p suppressHydrationWarning className="mt-3 text-xs text-ink-muted">
                 Since {formatYMD(anniversary)}
               </p>
@@ -221,24 +221,24 @@ export default function UsView({
                   setEditingDate(true);
                 }}
                 aria-label="Change the date"
-                className="mx-auto mt-3 flex items-center gap-1 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-brand-600 dark:bg-white/10 dark:text-brand-200"
+                className="mx-auto mt-3 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-600 dark:bg-white/10 dark:text-brand-200"
               >
                 <Pencil size={13} /> Change date
               </button>
             </>
           ) : (
             <>
-              <p className="text-4xl">💞</p>
-              <p className="mt-2 font-bold text-ink dark:text-white">You and {partnerName}</p>
+              <Heart size={28} className="mx-auto text-brand-500" aria-hidden />
+              <p className="mt-2 font-semibold text-ink dark:text-white">You and {partnerName}</p>
               <p className="mt-1 text-sm text-ink-muted">Add the day your story started to see how long you&apos;ve been together.</p>
-              <button onClick={() => setEditingDate(true)} className="mt-4 rounded-2xl bg-brand-500 px-6 py-3 font-bold text-white shadow-soft hover:bg-brand-600">
+              <button onClick={() => setEditingDate(true)} className="mt-4 rounded-2xl bg-brand-500 px-6 py-3 font-semibold text-white shadow-soft hover:bg-brand-600">
                 Set our date
               </button>
             </>
           )}
         </section>
 
-        <div role="tablist" aria-label="Shared space" className="mt-5 grid grid-cols-4 gap-2">
+        <div role="tablist" aria-label="Shared space" className="mt-5 grid grid-cols-4 gap-2 border-b border-brand-200">
           {TABS.map(({ key, label, icon: Icon }) => {
             const active = tab === key;
             return (
@@ -247,10 +247,10 @@ export default function UsView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(key)}
-                className={`flex flex-col items-center gap-1.5 rounded-2xl border px-1 py-3 text-[11px] font-bold shadow-card transition sm:text-xs ${
+                className={`flex flex-col items-center gap-1.5 border-b-2 px-1 py-3 text-[11px] font-medium transition sm:text-xs ${
                   active
-                    ? "border-brand-400 bg-brand-100 text-brand-700 dark:border-brand-400/60 dark:bg-brand-600/30 dark:text-brand-100"
-                    : "border-brand-100 bg-white/70 text-ink-soft hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white/80"
+                    ? "border-brand-600 text-brand-700 dark:border-white dark:text-white"
+                    : "border-transparent text-ink-muted hover:text-ink dark:text-white/70"
                 }`}
               >
                 <Icon size={21} />
@@ -276,14 +276,14 @@ export default function UsView({
         </section>
 
         <section aria-label="Next special date" className="mt-8">
-          <h2 className="mb-2 text-sm font-bold text-ink-muted">Next special date</h2>
-          <div className="flex items-center gap-4 rounded-3xl border border-brand-100 bg-white/70 p-4 shadow-card dark:border-white/10 dark:bg-white/5">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-100 text-2xl dark:bg-brand-600/30" aria-hidden>
-              🎉
+          <h2 className="mb-2 text-sm font-semibold text-ink-muted">Next special date</h2>
+          <div className="flex items-center gap-4 rounded-2xl border border-brand-100 bg-white p-4 dark:border-white/10 dark:bg-[#20201e]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700 dark:bg-white/10 dark:text-white" aria-hidden>
+              <Heart size={20} />
             </div>
             {next ? (
               <div className="min-w-0">
-                <p className="truncate font-bold text-ink dark:text-white">{next.title}</p>
+                <p className="truncate font-semibold text-ink dark:text-white">{next.title}</p>
                 <p suppressHydrationWarning className="text-sm text-ink-muted">
                   {relativeDays(next.days)} · {formatDate(next.date)}
                 </p>

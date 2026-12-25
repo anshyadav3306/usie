@@ -91,9 +91,9 @@ export default function SearchView({
   return (
     <div className="safe-top h-full overflow-y-auto">
       <div className="mx-auto max-w-2xl px-5 pb-10 pt-5">
-        <h1 className="text-2xl font-extrabold text-ink dark:text-white">Search</h1>
+        <h1 className="text-2xl font-semibold text-ink dark:text-white">Search</h1>
 
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-brand-100 bg-white/80 px-4 py-3 shadow-card focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-200 dark:border-white/10 dark:bg-white/10">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-card focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-200 dark:border-white/10 dark:bg-white/10">
           <SearchIcon size={18} className="shrink-0 text-brand-400" />
           <input
             ref={inputRef}
@@ -117,8 +117,7 @@ export default function SearchView({
           {failed && <p className="rounded-xl bg-blush-100 px-4 py-2.5 text-sm text-rose-700">Search failed. Check your connection and try again.</p>}
           {!loading && !failed && searched && results.length === 0 && (
             <div className="py-10 text-center">
-              <p className="text-3xl">🔍</p>
-              <p className="mt-2 font-bold text-ink dark:text-white">Nothing found for &ldquo;{searched}&rdquo;</p>
+              <p className="mt-2 font-semibold text-ink dark:text-white">Nothing found for &ldquo;{searched}&rdquo;</p>
             </div>
           )}
         </div>
@@ -134,10 +133,10 @@ export default function SearchView({
                 <li key={m.id}>
                   <Link
                     href={`/chats/${conversationId}?m=${m.id}`}
-                    className="block rounded-2xl border border-brand-100 bg-white/70 px-4 py-3 shadow-card transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+                    className="block rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-card transition hover:bg-white dark:border-white/10 dark:bg-[#20201e] dark:hover:bg-white/10"
                   >
                     <div className="flex items-baseline justify-between gap-2 text-xs">
-                      <span className="font-bold text-brand-700 dark:text-brand-200">{m.sender_id === meId ? "You" : partnerName}</span>
+                      <span className="font-semibold text-brand-700 dark:text-brand-200">{m.sender_id === meId ? "You" : partnerName}</span>
                       <span suppressHydrationWarning className="text-ink-muted">
                         {dayLabel(m.created_at)}, {formatTime(m.created_at)}
                       </span>

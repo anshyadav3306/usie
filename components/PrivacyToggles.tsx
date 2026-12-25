@@ -27,7 +27,7 @@ export default function PrivacyToggles({ userId, initial }: { userId: string; in
   ];
 
   return (
-    <div className="divide-y divide-brand-100 rounded-3xl border border-brand-100 bg-white/70 shadow-card dark:divide-white/10 dark:border-white/10 dark:bg-white/5">
+    <div className="divide-y divide-brand-100 rounded-3xl border border-brand-100 bg-white shadow-card dark:divide-white/10 dark:border-white/10 dark:bg-[#20201e]">
       {rows.map((r) => (
         <div key={r.key} className="flex items-center gap-4 p-4">
           <div className="min-w-0 flex-1">

@@ -16,8 +16,7 @@ export default async function UsPage() {
     return (
       <div className="safe-top grid h-full place-items-center px-6 text-center">
         <div>
-          <p className="text-4xl">💌</p>
-          <p className="mt-3 text-lg font-bold text-ink dark:text-white">Your space opens soon</p>
+          <p className="mt-3 text-lg font-semibold text-ink dark:text-white">Your space opens soon</p>
           <p className="mt-1 text-sm text-ink-muted">Once your person joins, your shared photos, notes and countdowns live here.</p>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function Field({ label, icon, trailing, id, ...rest }: Props) {
   return (
     <label htmlFor={fieldId} className="block">
       <span className="sr-only">{label}</span>
-      <div className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white/80 dark:border-white/10 dark:bg-white/10 px-4 py-3.5 shadow-card focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-200">
+      <div className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white dark:border-white/10 dark:bg-white/10 px-4 py-3.5 shadow-card focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-200">
         {icon && <span className="text-brand-400">{icon}</span>}
         <input
           id={fieldId}

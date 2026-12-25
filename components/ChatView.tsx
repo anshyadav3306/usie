@@ -742,7 +742,7 @@ export default function ChatView({
   return (
     <div className="flex h-full min-w-0">
       <div className="flex h-full min-w-0 flex-1 flex-col">
-        <header className="safe-top flex items-center gap-3 border-b border-brand-100 bg-white/70 px-3 pb-3 pt-3 backdrop-blur dark:border-white/10 dark:bg-[#1b1630]/80">
+        <header className="safe-top flex items-center gap-3 border-b border-brand-100 bg-white px-3 pb-3 pt-3 dark:border-white/10 dark:bg-[#191816]">
           <button
             onClick={() => router.push("/chats")}
             aria-label="Back to chats"
@@ -752,10 +752,10 @@ export default function ChatView({
           </button>
           <div className="relative">
             <Avatar name={partnerName} url={partner?.avatar_url} size={42} />
-            {partnerOnline && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-400 dark:border-[#1b1630]" />}
+            {partnerOnline && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-400 dark:border-[#191816]" />}
           </div>
           <div className="min-w-0">
-            <p className="truncate font-bold text-ink dark:text-white">{partnerName}</p>
+            <p className="truncate font-semibold text-ink dark:text-white">{partnerName}</p>
             <p suppressHydrationWarning aria-live="polite" className={`truncate text-xs ${partnerTyping || partnerOnline ? "font-semibold text-brand-600 dark:text-brand-200" : "text-ink-muted"}`}>
               {status}
             </p>
@@ -783,12 +783,12 @@ export default function ChatView({
               goTo(pinNow.message_id);
               setPinIndex((i) => i + 1);
             }}
-            className="flex w-full items-center gap-3 border-b border-brand-100 bg-brand-50/90 px-4 py-2 text-left backdrop-blur dark:border-white/10 dark:bg-white/5"
+            className="flex w-full items-center gap-3 border-b border-brand-100 bg-brand-50/90 px-4 py-2 text-left dark:border-white/10 dark:bg-[#20201e]"
             aria-label="Go to pinned message"
           >
             <PinIcon size={16} className="shrink-0 text-brand-600" />
             <span className="min-w-0 flex-1">
-              <span className="block text-xs font-bold text-brand-700 dark:text-brand-200">
+              <span className="block text-xs font-semibold text-brand-700 dark:text-brand-200">
                 Pinned message{pinList.length > 1 ? ` ${(pinIndex % pinList.length) + 1} of ${pinList.length}` : ""}
               </span>
               <span className="block truncate text-sm text-ink-soft dark:text-white/80">{pinnedMsg ? summarize(pinnedMsg) : "Loading…"}</span>
@@ -797,8 +797,8 @@ export default function ChatView({
         )}
 
         {disappearAfter && (
-          <p className="border-b border-brand-100 bg-white/60 px-4 py-1.5 text-center text-xs font-semibold text-ink-muted backdrop-blur dark:border-white/10 dark:bg-black/10">
-            ⏳ New messages disappear after {disappearLabel(disappearAfter)}
+          <p className="border-b border-brand-100 bg-white px-4 py-1.5 text-center text-xs font-medium text-ink-muted dark:border-white/10 dark:bg-[#191816]">
+            New messages disappear after {disappearLabel(disappearAfter)}
           </p>
         )}
 
@@ -810,7 +810,7 @@ export default function ChatView({
                   <button
                     onClick={loadMore}
                     disabled={loadingMore}
-                    className="rounded-full bg-white/80 px-4 py-1.5 text-xs font-semibold text-brand-600 shadow-card dark:bg-white/10 dark:text-brand-200"
+                    className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-brand-600 shadow-card dark:bg-white/10 dark:text-brand-200"
                   >
                     {loadingMore ? "Loading…" : "Load earlier messages"}
                   </button>
@@ -819,8 +819,7 @@ export default function ChatView({
               {visible.length === 0 && (
                 <div className="grid h-full place-items-center text-center">
                   <div>
-                    <p className="text-4xl">👋</p>
-                    <p className="mt-2 font-bold text-ink dark:text-white">Say hi to {partnerName}</p>
+                    <p className="mt-2 font-semibold text-ink dark:text-white">Say hi to {partnerName}</p>
                     <p className="text-sm text-ink-muted">Your messages show up here.</p>
                   </div>
                 </div>
@@ -837,7 +836,7 @@ export default function ChatView({
                   <div key={m.id}>
                     {newDay && (
                       <div className="my-4 flex justify-center">
-                        <span suppressHydrationWarning className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-ink-muted shadow-card dark:bg-white/10">
+                        <span suppressHydrationWarning className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-muted shadow-card dark:bg-white/10">
                           {dayLabel(m.created_at)}
                         </span>
                       </div>
@@ -864,7 +863,7 @@ export default function ChatView({
                 <div className="mt-3 flex justify-start" aria-hidden>
                   <div className="flex gap-1 rounded-bubble rounded-bl-md bg-white/95 px-4 py-3 shadow-card dark:bg-white/10">
                     {[0, 1, 2].map((i) => (
-                      <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-brand-400" style={{ animationDelay: `${i * 150}ms` }} />
+                      <span key={i} className="h-2 w-2 rounded-full bg-brand-400" />
                     ))}
                   </div>
                 </div>
@@ -893,7 +892,7 @@ export default function ChatView({
       </div>
 
       {infoOpen && partner && (
-        <aside className="hidden h-full w-[300px] shrink-0 overflow-y-auto border-l border-brand-100 bg-white/50 px-5 py-8 backdrop-blur dark:border-white/10 dark:bg-black/20 lg:block">
+        <aside className="hidden h-full w-[300px] shrink-0 overflow-y-auto border-l border-brand-100 bg-white/50 px-5 py-8 dark:border-white/10 dark:bg-[#191816] lg:block">
           <ChatInfo
             partner={partner}
             wallpaper={wallpaper}
@@ -909,8 +908,8 @@ export default function ChatView({
       )}
 
       {sheetOpen && partner && (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/30 backdrop-blur-sm lg:hidden" onClick={() => setSheetOpen(false)} role="dialog" aria-label="Chat settings">
-          <div className="safe-bottom max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-soft dark:bg-[#1b1630]" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-end bg-black/30 lg:hidden" onClick={() => setSheetOpen(false)} role="dialog" aria-label="Chat settings">
+          <div className="safe-bottom max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-soft dark:bg-[#20201e]" onClick={(e) => e.stopPropagation()}>
             <ChatInfo
               partner={partner}
               wallpaper={wallpaper}

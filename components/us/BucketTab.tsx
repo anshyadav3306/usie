@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Check, Plus, X } from "lucide-react";
+import { Check, MapPin, Plus, X } from "lucide-react";
 import type { BucketItem } from "@/lib/types";
 
 export default function BucketTab({
@@ -64,7 +64,7 @@ export default function BucketTab({
   const pct = items.length ? Math.round((done.length / items.length) * 100) : 0;
 
   const renderItem = (item: BucketItem) => (
-    <li key={item.id} className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white/80 px-3 py-2.5 shadow-card dark:border-white/10 dark:bg-white/5">
+    <li key={item.id} className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white px-3 py-2.5 shadow-card dark:border-white/10 dark:bg-[#20201e]">
       <button
         onClick={() => toggle(item)}
         role="checkbox"
@@ -86,7 +86,7 @@ export default function BucketTab({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-extrabold text-ink dark:text-white">Bucket List</h2>
+        <h2 className="text-lg font-semibold text-ink dark:text-white">Bucket List</h2>
         {items.length > 0 && (
           <span className="text-sm font-semibold text-ink-muted">
             {done.length} of {items.length} done
@@ -96,7 +96,7 @@ export default function BucketTab({
 
       {items.length > 0 && (
         <div className="mb-4 h-2 overflow-hidden rounded-full bg-brand-100 dark:bg-white/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Bucket list progress">
-          <div className="h-full rounded-full bg-gradient-to-r from-brand-300 to-brand-500 transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${pct}%` }} />
         </div>
       )}
 
@@ -115,9 +115,9 @@ export default function BucketTab({
       </form>
 
       {items.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-white/5">
-          <p className="text-4xl">🗺️</p>
-          <p className="mt-2 font-bold text-ink dark:text-white">Start your bucket list</p>
+        <div className="rounded-3xl border border-dashed border-brand-200 bg-white/50 px-6 py-10 text-center dark:border-white/15 dark:bg-[#20201e]">
+          <MapPin size={24} className="mx-auto text-brand-500" aria-hidden />
+          <p className="mt-2 font-semibold text-ink dark:text-white">Start your bucket list</p>
           <p className="text-sm text-ink-muted">Trips, dinners, silly challenges. Tick them off together.</p>
         </div>
       ) : (
@@ -125,7 +125,7 @@ export default function BucketTab({
           <ul className="space-y-2">{pending.map(renderItem)}</ul>
           {done.length > 0 && (
             <>
-              <h3 className="mb-2 mt-5 text-sm font-bold text-ink-muted">Done 🎉</h3>
+              <h3 className="mb-2 mt-5 text-sm font-semibold text-ink-muted">Done</h3>
               <ul className="space-y-2">{done.map(renderItem)}</ul>
             </>
           )}

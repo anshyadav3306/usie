@@ -14,7 +14,7 @@ export default function EmojiPicker({ onPick, onClose }: { onPick: (e: string) =
       <div
         role="dialog"
         aria-label="Emoji"
-        className="absolute bottom-full left-3 z-40 mb-2 w-[min(320px,calc(100vw-1.5rem))] rounded-3xl border border-brand-100 bg-white p-3 shadow-soft dark:border-white/10 dark:bg-[#241d3d]"
+        className="absolute bottom-full left-3 z-40 mb-2 w-[min(320px,calc(100vw-1.5rem))] rounded-3xl border border-brand-100 bg-white p-3 shadow-soft dark:border-white/10 dark:bg-[#20201e]"
       >
         <div className="grid max-h-56 grid-cols-8 gap-1 overflow-y-auto">
           {EMOJI.map((e) => (

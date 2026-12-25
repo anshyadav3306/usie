@@ -37,7 +37,7 @@ export default function ChatInfo({ partner, wallpaper, onWallpaper, muted, onMut
 
       <div className="flex flex-col items-center text-center">
         <Avatar name={partner.display_name} url={partner.avatar_url} size={88} />
-        <h2 className="mt-3 text-xl font-extrabold text-ink dark:text-white">{partner.display_name}</h2>
+        <h2 className="mt-3 text-xl font-semibold text-ink dark:text-white">{partner.display_name}</h2>
         <p className="text-sm text-ink-muted">@{partner.username}</p>
         {partner.about && <p className="mt-4 rounded-2xl bg-brand-50 px-4 py-3 text-sm text-ink-soft dark:bg-white/10 dark:text-white/80">{partner.about}</p>}
       </div>
@@ -48,7 +48,7 @@ export default function ChatInfo({ partner, wallpaper, onWallpaper, muted, onMut
         </Link>
         <button onClick={onShowPins} disabled={pinCount === 0} className={row}>
           <Pin size={19} className="text-brand-600" /> Pinned messages
-          <span className="ml-auto text-sm font-bold text-ink-muted">{pinCount}</span>
+          <span className="ml-auto text-sm font-semibold text-ink-muted">{pinCount}</span>
         </button>
         <div className={`${row} cursor-default`}>
           <BellOff size={19} className="text-brand-600" /> Mute notifications
@@ -64,17 +64,17 @@ export default function ChatInfo({ partner, wallpaper, onWallpaper, muted, onMut
         </div>
       </div>
 
-      <h3 className="mb-2 mt-4 flex items-center gap-2 px-1 text-sm font-bold text-ink-muted">
+      <h3 className="mb-2 mt-4 flex items-center gap-2 px-1 text-sm font-semibold text-ink-muted">
         <Hourglass size={15} /> Disappearing messages
       </h3>
-      <div role="group" aria-label="Disappearing messages" className="flex gap-1.5 rounded-2xl bg-brand-50 p-1.5 dark:bg-white/5">
+      <div role="group" aria-label="Disappearing messages" className="flex gap-1.5 rounded-2xl bg-brand-50 p-1.5 dark:bg-[#20201e]">
         {DISAPPEAR_OPTIONS.map((o) => (
           <button
             key={o.label}
             onClick={() => onDisappear(o.value)}
             aria-pressed={disappearAfter === o.value}
-            className={`flex-1 rounded-xl py-2 text-xs font-bold transition ${
-              disappearAfter === o.value ? "bg-brand-500 text-white shadow-soft" : "text-ink-muted hover:bg-white/70 dark:hover:bg-white/10"
+            className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
+              disappearAfter === o.value ? "bg-brand-500 text-white shadow-soft" : "text-ink-muted hover:bg-white dark:hover:bg-white/10"
             }`}
           >
             {o.label}
@@ -83,7 +83,7 @@ export default function ChatInfo({ partner, wallpaper, onWallpaper, muted, onMut
       </div>
       <p className="mt-1.5 px-1 text-xs text-ink-muted">Applies to new messages for both of you.</p>
 
-      <h3 className="mb-2 mt-6 px-1 text-sm font-bold text-ink-muted">Chat wallpaper</h3>
+      <h3 className="mb-2 mt-6 px-1 text-sm font-semibold text-ink-muted">Chat wallpaper</h3>
       <div className="grid grid-cols-3 gap-2">
         {WALLPAPERS.map((w) => (
           <button
@@ -95,8 +95,8 @@ export default function ChatInfo({ partner, wallpaper, onWallpaper, muted, onMut
               current === w.key ? "border-brand-500" : "border-transparent"
             }`}
           >
-            <div className={`${w.className} h-16 bg-brand-50 dark:bg-[#17132a]`} />
-            <div className="bg-white/80 py-1.5 dark:bg-white/5">{w.label}</div>
+            <div className={`${w.className} h-16 bg-brand-50 dark:bg-[#191816]`} />
+            <div className="bg-white py-1.5 dark:bg-[#20201e]">{w.label}</div>
           </button>
         ))}
       </div>

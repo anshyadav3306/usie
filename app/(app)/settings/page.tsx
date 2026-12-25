@@ -29,9 +29,9 @@ export default async function SettingsPage() {
   return (
     <div className="safe-top h-full overflow-y-auto">
       <div className="mx-auto max-w-lg px-5 pb-10 pt-5">
-        <h1 className="text-2xl font-extrabold text-ink dark:text-white">Settings</h1>
+        <h1 className="text-2xl font-semibold text-ink dark:text-white">Settings</h1>
 
-        <h2 className="mb-2 mt-5 text-sm font-bold text-ink-muted">Profile</h2>
+        <h2 className="mb-2 mt-5 text-sm font-semibold text-ink-muted">Profile</h2>
         <ProfileEditor
           key={`${me?.display_name}-${me?.username}-${me?.avatar_url}`}
           userId={userId}
@@ -43,23 +43,23 @@ export default async function SettingsPage() {
           }}
         />
 
-        <h2 className="mb-2 mt-8 text-sm font-bold text-ink-muted">Privacy</h2>
+        <h2 className="mb-2 mt-8 text-sm font-semibold text-ink-muted">Privacy</h2>
         <PrivacyToggles
           userId={userId}
           initial={{ show_last_seen: me?.show_last_seen !== false, read_receipts: me?.read_receipts !== false }}
         />
 
-        <h2 className="mb-2 mt-8 text-sm font-bold text-ink-muted">Appearance</h2>
+        <h2 className="mb-2 mt-8 text-sm font-semibold text-ink-muted">Appearance</h2>
         <ThemeToggle />
 
-        <h2 className="mb-2 mt-8 text-sm font-bold text-ink-muted">Install app</h2>
+        <h2 className="mb-2 mt-8 text-sm font-semibold text-ink-muted">Install app</h2>
         <InstallCard />
 
-        <h2 className="mb-2 mt-8 text-sm font-bold text-ink-muted">Notifications</h2>
+        <h2 className="mb-2 mt-8 text-sm font-semibold text-ink-muted">Notifications</h2>
         <PushSettings />
 
         <form action={signOut} className="mt-8">
-          <button className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white/70 py-3.5 font-semibold text-rose-600 shadow-card hover:bg-white dark:border-rose-400/30 dark:bg-white/5">
+          <button className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white py-3.5 font-semibold text-rose-600 shadow-card hover:bg-white dark:border-rose-400/30 dark:bg-[#20201e]">
             <LogOut size={18} /> Sign out
           </button>
         </form>

@@ -35,7 +35,7 @@ export default function InstallCard() {
   if (!ready) return null;
 
   return (
-    <div className="rounded-3xl border border-brand-100 bg-white/70 p-4 shadow-card dark:border-white/10 dark:bg-white/5">
+    <div className="rounded-3xl border border-brand-100 bg-white p-4 shadow-card dark:border-white/10 dark:bg-[#20201e]">
       {installed ? (
         <p className="font-semibold text-ink dark:text-white">usie is installed on this device ✓</p>
       ) : deferred ? (
@@ -47,7 +47,7 @@ export default function InstallCard() {
               await deferred.userChoice;
               setDeferred(null);
             }}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3 font-bold text-white shadow-soft hover:bg-brand-600"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3 font-semibold text-white shadow-soft hover:bg-brand-600"
           >
             <Download size={18} /> Install usie
           </button>
