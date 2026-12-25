@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import ChatsShell from "@/components/ChatsShell";
-import { getConversationInfo, getProfiles } from "@/lib/app-data";
+import { getConversationInfo, getConversationProfiles } from "@/lib/app-data";
 import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Message } from "@/lib/types";
@@ -8,7 +8,8 @@ import type { Message } from "@/lib/types";
 export default async function ChatsLayout({ children }: { children: React.ReactNode }) {
   const userId = await getUserId();
   if (!userId) redirect("/login");
-  const [mine, profiles] = await Promise.all([getConversationInfo(userId), getProfiles()]);
+  const mine = await getConversationInfo(userId);
+  const profiles = mine ? await getConversationProfiles(mine.conversation_id) : [];
   const supabase = await createClient();
   const partner = profiles.find((p) => p.id !== userId) ?? null;
 

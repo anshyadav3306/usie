@@ -35,7 +35,7 @@ export default async function ConversationPage({
 
   const partnerMember = members.data?.find((m) => m.user_id !== userId) ?? null;
   const all = profiles;
-  const partner = all.find((p) => p.id !== userId) ?? null;
+  const partner = partnerMember ? all.find((p) => p.id === partnerMember.user_id) ?? null : null;
   const me = all.find((p) => p.id === userId);
   const initial = ((msgs.data ?? []) as Message[]).reverse();
 
