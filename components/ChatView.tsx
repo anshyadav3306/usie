@@ -128,12 +128,17 @@ export default function ChatView({
     clearBadge();
   }, [supabase, conversationId]);
 
-  const fetchReactions = useCallback(async () => {
+  const fetchReactions = useCallback(async (messageIds?: string[]) => {
+    const ids = messageIds ?? messagesRef.current.filter((message) => !message.status).map((message) => message.id);
+    if (!ids.length) {
+      setReactions([]);
+      return;
+    }
     const { data } = await supabase
       .from("message_reactions")
       .select("message_id, user_id, emoji")
       .eq("conversation_id", conversationId)
-      .limit(2000);
+      .in("message_id", ids);
     if (data) setReactions(data as Reaction[]);
   }, [supabase, conversationId]);
 
@@ -153,7 +158,8 @@ export default function ChatView({
       .eq("conversation_id", conversationId)
       .order("created_at", { ascending: false })
       .limit(PAGE);
-    (data as Message[] | null)?.forEach(upsert);
+    const fresh = (data ?? []) as Message[];
+    fresh.forEach(upsert);
 
     const { data: pm } = await supabase
       .from("conversation_members")
@@ -162,7 +168,7 @@ export default function ChatView({
       .neq("user_id", meId)
       .maybeSingle();
     if (pm) setPartnerRead(pm.last_read_at);
-    fetchReactions();
+    void fetchReactions([...new Set([...messagesRef.current.map((message) => message.id), ...fresh.map((message) => message.id)])]);
     fetchPins();
   }, [supabase, conversationId, meId, upsert, fetchReactions, fetchPins]);
 
@@ -171,9 +177,15 @@ export default function ChatView({
     markRead();
   }, [markRead]);
 
+  useEffect(() => {
+    void fetchReactions();
+  }, [fetchReactions]);
+
   // Messages, read receipts and the partner's last-seen time.
   useEffect(() => {
     const filter = `conversation_id=eq.${conversationId}`;
+    let reactionTimer: ReturnType<typeof setTimeout> | undefined;
+    let pinTimer: ReturnType<typeof setTimeout> | undefined;
     let channel = supabase
       .channel(`chat:${conversationId}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter }, (payload) => {
@@ -204,43 +216,22 @@ export default function ChatView({
         (payload) => setPartner((prev) => (prev ? { ...prev, ...(payload.new as Profile) } : prev))
       );
     }
+    channel = channel
+      .on("postgres_changes", { event: "*", schema: "public", table: "message_reactions", filter }, () => {
+        clearTimeout(reactionTimer);
+        reactionTimer = setTimeout(fetchReactions, 150);
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "pinned_messages", filter }, () => {
+        clearTimeout(pinTimer);
+        pinTimer = setTimeout(fetchPins, 150);
+      });
     channel.subscribe();
     return () => {
+      clearTimeout(reactionTimer);
+      clearTimeout(pinTimer);
       supabase.removeChannel(channel);
     };
-  }, [supabase, conversationId, meId, partnerId, upsert, markRead]);
-
-  // Reactions (a delete event carries no filterable fields, so any change triggers a refetch).
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const channel = supabase
-      .channel(`reactions:${conversationId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "message_reactions" }, () => {
-        clearTimeout(t);
-        t = setTimeout(fetchReactions, 150);
-      })
-      .subscribe();
-    return () => {
-      clearTimeout(t);
-      supabase.removeChannel(channel);
-    };
-  }, [supabase, conversationId, fetchReactions]);
-
-  // Pinned messages (refetch on any change).
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const channel = supabase
-      .channel(`pins:${conversationId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "pinned_messages" }, () => {
-        clearTimeout(t);
-        t = setTimeout(fetchPins, 150);
-      })
-      .subscribe();
-    return () => {
-      clearTimeout(t);
-      supabase.removeChannel(channel);
-    };
-  }, [supabase, conversationId, fetchPins]);
+  }, [supabase, conversationId, meId, partnerId, upsert, markRead, fetchReactions, fetchPins]);
 
   // Pinned messages that are further back than what is loaded still need their text for the banner.
   useEffect(() => {
@@ -402,9 +393,11 @@ export default function ChatView({
       .order("created_at", { ascending: false })
       .limit(PAGE);
     const older = ((data ?? []) as Message[]).reverse();
+    const loadedIds = [...new Set([...messagesRef.current.map((message) => message.id), ...older.map((message) => message.id)])];
     prevHeight.current = scrollRef.current?.scrollHeight ?? null;
     stickToBottom.current = false;
     setMessages((prev) => [...older, ...prev]);
+    void fetchReactions(loadedIds);
     setHasMore((data?.length ?? 0) === PAGE);
     setLoadingMore(false);
   }

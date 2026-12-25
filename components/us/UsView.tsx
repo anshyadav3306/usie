@@ -15,6 +15,7 @@ const BUCKET = "chat-media";
 const MAX_UPLOAD = 15 * 1024 * 1024;
 
 type Tab = "photos" | "notes" | "bucket" | "countdowns";
+type UsTable = "shared_space" | "us_notes" | "us_countdowns" | "us_bucket_items" | "us_photos";
 
 type Initial = {
   anniversary: string | null;
@@ -62,41 +63,65 @@ export default function UsView({
 
   useEffect(() => setMounted(true), []);
 
-  const fetchAll = useCallback(async () => {
-    const [space, n, c, b, p] = await Promise.all([
-      supabase.from("shared_space").select("anniversary_date").eq("conversation_id", conversationId).maybeSingle(),
-      supabase.from("us_notes").select("*").eq("conversation_id", conversationId).order("updated_at", { ascending: false }),
-      supabase.from("us_countdowns").select("*").eq("conversation_id", conversationId).order("target_date", { ascending: true }),
-      supabase.from("us_bucket_items").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true }),
-      supabase.from("us_photos").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: false }).limit(200),
-    ]);
-    if (!space.error) setAnniversary(space.data?.anniversary_date ?? null);
-    if (n.data) setNotes(n.data as Note[]);
-    if (c.data) setCountdowns(c.data as Countdown[]);
-    if (b.data) setBucket(b.data as BucketItem[]);
-    if (p.data) setPhotos(p.data as UsPhoto[]);
+  const refreshTable = useCallback(async (table: UsTable) => {
+    switch (table) {
+      case "shared_space": {
+        const { data, error } = await supabase.from("shared_space").select("anniversary_date").eq("conversation_id", conversationId).maybeSingle();
+        if (!error) setAnniversary(data?.anniversary_date ?? null);
+        break;
+      }
+      case "us_notes": {
+        const { data } = await supabase.from("us_notes").select("*").eq("conversation_id", conversationId).order("updated_at", { ascending: false });
+        if (data) setNotes(data as Note[]);
+        break;
+      }
+      case "us_countdowns": {
+        const { data } = await supabase.from("us_countdowns").select("*").eq("conversation_id", conversationId).order("target_date", { ascending: true });
+        if (data) setCountdowns(data as Countdown[]);
+        break;
+      }
+      case "us_bucket_items": {
+        const { data } = await supabase.from("us_bucket_items").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true });
+        if (data) setBucket(data as BucketItem[]);
+        break;
+      }
+      case "us_photos": {
+        const { data } = await supabase.from("us_photos").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: false }).limit(200);
+        if (data) setPhotos(data as UsPhoto[]);
+        break;
+      }
+    }
   }, [supabase, conversationId]);
+
+  const fetchAll = useCallback(async () => {
+    await Promise.all([
+      refreshTable("shared_space"),
+      refreshTable("us_notes"),
+      refreshTable("us_countdowns"),
+      refreshTable("us_bucket_items"),
+      refreshTable("us_photos"),
+    ]);
+  }, [refreshTable]);
 
   // Either of you changing anything shows up for the other straight away.
   useEffect(() => {
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const refetch = () => {
-      clearTimeout(t);
-      t = setTimeout(fetchAll, 200);
+    const timers = new Map<UsTable, ReturnType<typeof setTimeout>>();
+    const scheduleRefresh = (table: UsTable) => {
+      clearTimeout(timers.get(table));
+      timers.set(table, setTimeout(() => void refreshTable(table), 200));
     };
     let channel = supabase.channel(`us:${conversationId}`);
-    for (const table of ["shared_space", "us_notes", "us_countdowns", "us_bucket_items", "us_photos"]) {
-      channel = channel.on("postgres_changes", { event: "*", schema: "public", table }, refetch);
-    }
+    for (const table of ["shared_space", "us_notes", "us_countdowns", "us_bucket_items", "us_photos"] as const)
+      channel = channel.on("postgres_changes", { event: "*", schema: "public", table }, () => scheduleRefresh(table));
     channel.subscribe();
     const onWake = () => document.visibilityState === "visible" && fetchAll();
     document.addEventListener("visibilitychange", onWake);
     return () => {
-      clearTimeout(t);
+      timers.forEach((timer) => clearTimeout(timer));
       document.removeEventListener("visibilitychange", onWake);
       supabase.removeChannel(channel);
     };
-  }, [supabase, conversationId, fetchAll]);
+  }, [supabase, conversationId, fetchAll, refreshTable]);
 
   async function saveAnniversary() {
     const value = dateDraft || null;
@@ -137,7 +162,7 @@ export default function UsView({
     }
     setUploading(false);
     if (failed) flash(failed === files.length ? "Couldn't upload. Photos must be under 15 MB." : `${failed} photo(s) couldn't be uploaded.`);
-    fetchAll();
+    void refreshTable("us_photos");
   }
 
   async function deletePhoto(photo: UsPhoto) {
@@ -265,13 +290,13 @@ export default function UsView({
             <PhotoWall photos={photos} meId={meId} uploading={uploading} onAdd={addPhotos} onDelete={deletePhoto} supabase={supabase} />
           )}
           {tab === "notes" && (
-            <NotesTab notes={notes} meId={meId} partnerName={partnerName} conversationId={conversationId} supabase={supabase} onChanged={fetchAll} flash={flash} />
+            <NotesTab notes={notes} meId={meId} partnerName={partnerName} conversationId={conversationId} supabase={supabase} onChanged={() => refreshTable("us_notes")} flash={flash} />
           )}
           {tab === "bucket" && (
-            <BucketTab items={bucket} setItems={setBucket} conversationId={conversationId} meId={meId} supabase={supabase} onChanged={fetchAll} flash={flash} />
+            <BucketTab items={bucket} setItems={setBucket} conversationId={conversationId} meId={meId} supabase={supabase} onChanged={() => refreshTable("us_bucket_items")} flash={flash} />
           )}
           {tab === "countdowns" && (
-            <CountdownsTab countdowns={countdowns} mounted={mounted} conversationId={conversationId} supabase={supabase} onChanged={fetchAll} flash={flash} />
+            <CountdownsTab countdowns={countdowns} mounted={mounted} conversationId={conversationId} supabase={supabase} onChanged={() => refreshTable("us_countdowns")} flash={flash} />
           )}
         </section>
 
